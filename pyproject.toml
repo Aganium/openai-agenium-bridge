@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "openai-agenium-bridge"
+version = "0.1.0"
+description = "OpenAI Function Calling bridge for Agenium agent:// protocol"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Agenium Team" }]
+dependencies = [
+    "openai>=1.0",
+    "httpx>=0.25",
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "respx"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/openai_agenium"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
